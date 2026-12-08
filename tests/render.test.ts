@@ -27,6 +27,13 @@ test("leaves empty fallbacks empty", () => {
   assert.equal(result.output, "note: ");
 });
 
+test("leaves bare dollar names untouched", () => {
+  const result = renderTemplate("cost: $5\nname: ${APP}", {
+    env: { APP: "api" },
+  });
+  assert.equal(result.output, "cost: $5\nname: api");
+});
+
 test("non-strict mode reports missing keys and writes empty strings", () => {
   const result = renderTemplate("token: ${TOKEN}\nname: ${NAME}", {
     env: { NAME: "api" },
